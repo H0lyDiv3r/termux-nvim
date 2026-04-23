@@ -80,14 +80,7 @@ local function start_gopls(bufnr)
   end
 
   local root_dir = find_go_root(vim.api.nvim_buf_get_name(bufnr))
-  for _, client in ipairs(vim.lsp.get_active_clients()) do
-    if client.name == "gopls" and client.config.root_dir == root_dir then
-      vim.lsp.buf_attach_client(bufnr, client.id)
-      return
-    end
-  end
-
-  local client_id = vim.lsp.start_client({
+  vim.lsp.start({
     name = "gopls",
     cmd = { "gopls" },
     root_dir = root_dir,
@@ -105,11 +98,7 @@ local function start_gopls(bufnr)
         },
       },
     },
-  })
-
-  if client_id then
-    vim.lsp.buf_attach_client(bufnr, client_id)
-  end
+  }, { bufnr = bufnr })
 end
 
 require("lazy").setup({
